@@ -1,1 +1,104 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Akses</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #ffffff;
+      color: #111827;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+    .btn-primary {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 20px;
+      background-color: #111827;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background-color: #374151;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Selamat Datang</h1>
+    <p id="desc">Memeriksa lokasi akses Anda...</p>
+
+    <!-- Tombol klik ke website tujuan Indonesia -->
+    <a id="btn-id" class="btn-primary" href="https://hades188baru.xyz/register">
+      Lanjutkan ke Website Indonesia
+    </a>
+
+    <div id="status" class="status">Mengecek wilayah...</div>
+  </div>
+
+  <script>
+    (function () {
+      const targetIndonesia = "https://hades188baru.xyz/register";
+      const btn = document.getElementById("btn-id");
+      const desc = document.getElementById("desc");
+      const status = document.getElementById("status");
+
+      if (btn) btn.href = targetIndonesia;
+
+      fetch("https://ipwho.is/")
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && data.success && data.country_code === "ID") {
+            status.textContent = "Lokasi Indonesia terdeteksi. Mengalihkan...";
+            window.location.replace(targetIndonesia);
+          } else {
+            desc.textContent = "Klik tombol di bawah untuk membuka halaman tujuan.";
+            status.textContent = "Akses non-ID (redirect otomatis tidak dijalankan).";
+          }
+        })
+        .catch(function () {
+          desc.textContent = "Klik tombol di bawah untuk membuka halaman tujuan.";
+          status.textContent = "Gagal mendeteksi lokasi otomatis.";
+        });
+    })();
+  </script>
+</body>
+</html>
